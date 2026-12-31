@@ -1,1 +1,373 @@
 
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opajonimga ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Georgia, serif;
+  color: white;
+  background: linear-gradient(145deg, #080d27, #24204b, #5b315c);
+}
+
+.snow {
+  position: fixed;
+  top: -15px;
+  color: white;
+  pointer-events: none;
+  animation: fall linear infinite;
+  z-index: 5;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(28px, 7vw, 43px);
+  color: #ffd9e9;
+  text-shadow: 0 0 20px #ff80b5;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  font-size: 17px;
+  color: #fce5f1;
+  margin-bottom: 35px;
+}
+
+.gift {
+  position: relative;
+  width: 210px;
+  height: 180px;
+  margin: 30px auto;
+  cursor: pointer;
+  transition: 0.6s;
+}
+
+.gift-box {
+  position: absolute;
+  bottom: 0;
+  width: 210px;
+  height: 135px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #e83d83, #a91656);
+  box-shadow: 0 15px 35px #0007;
+}
+
+.gift-box::before {
+  content: "";
+  position: absolute;
+  left: 88px;
+  height: 100%;
+  width: 34px;
+  background: #ffd66d;
+}
+
+.gift-lid {
+  position: absolute;
+  top: 35px;
+  left: -10px;
+  width: 230px;
+  height: 38px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff72a9, #d52d72);
+  z-index: 2;
+  transition: 0.8s;
+}
+
+.gift-lid::before {
+  content: "";
+  position: absolute;
+  left: 98px;
+  width: 34px;
+  height: 100%;
+  background: #ffd66d;
+}
+
+.bow {
+  position: absolute;
+  top: -5px;
+  left: 77px;
+  width: 55px;
+  height: 35px;
+  border: 9px solid #ffd66d;
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(-20deg);
+  z-index: 3;
+}
+
+.ribbon {
+  position: absolute;
+  z-index: 4;
+  top: 70px;
+  left: 96px;
+  width: 20px;
+  height: 70px;
+  background: #ffd66d;
+  border-radius: 5px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.instruction {
+  color: #ffe5ef;
+  font-size: 16px;
+  margin-top: 10px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.55; }
+}
+
+.gift.open .gift-lid {
+  transform: translateY(-100px) rotate(-15deg);
+}
+
+.gift.open {
+  transform: scale(0.9);
+}
+
+.card {
+  display: none;
+  width: min(100%, 430px);
+  padding: 24px;
+  margin-top: 25px;
+  border: 1px solid #ffffff55;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff1f6, #ffe0eb);
+  color: #78334f;
+  box-shadow: 0 15px 45px #0006;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card h2 {
+  color: #c12d70;
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.card p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 13px;
+}
+
+.photo {
+  width: 100%;
+  max-height: 330px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 5px solid white;
+  box-shadow: 0 5px 20px #0003;
+  margin: 15px 0;
+}
+
+.signature {
+  font-weight: bold;
+  color: #b72b68;
+  font-size: 18px;
+  margin-top: 15px;
+}
+
+.heart {
+  font-size: 28px;
+  margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Opajonimga ❤️</h1>
+
+  <p class="subtitle">
+    Siz uchun ikkita bayramga atalgan maxsus sovg‘a...
+  </p>
+
+  <div class="gift" id="gift">
+
+    <div class="gift-box"></div>
+
+    <div class="gift-lid" id="lid"></div>
+
+    <div class="bow"></div>
+
+    <div class="ribbon" id="ribbon"></div>
+
+  </div>
+
+  <p class="instruction" id="instruction">
+    Sovg‘a lentasini pastga torting ↓
+  </p>
+
+  <div class="card" id="card">
+
+    <h2>Aziz va mehribon Opajonim! ❤️</h2>
+
+    <p>
+      Bugun siz uchun ikki karra quvonchli kun —
+      tavallud ayyomingiz va kirib kelayotgan Yangi yil!
+    </p>
+
+    <img
+      class="photo"
+      src="images/photo_2026-12-31_13-00-22.jpg"
+      alt="Opajonimning rasmi"
+    >
+
+    <p>
+      Avvalo, tug‘ilgan kuningiz muborak bo‘lsin!
+      Doimo sog‘-salomat, baxtli, yuzingizdan
+      tabassum arimaydigan inson bo‘lib yuring.
+      Barcha orzu-niyatlaringiz amalga oshsin.
+    </p>
+
+    <p>
+      Yangi yil esa xonadoningizga fayz-u baraka,
+      qalbingizga xotirjamlik, hayotingizga
+      cheksiz baxt olib kelsin.
+    </p>
+
+    <p>
+      Har bir kuningiz bayramdek go‘zal o‘tsin!
+      Sizni juda yaxshi ko‘raman, Opajonim!
+    </p>
+
+    <p>
+      Yangi yoshingiz va Yangi yilingiz muborak bo‘lsin!
+    </p>
+
+    <div class="signature">
+      Mehr bilan, Ozodbek ❤️
+    </div>
+
+    <div class="heart">🌹💖🌹</div>
+
+  </div>
+
+</div>
+
+<script>
+// Qor yog'ishi
+for (let i = 0; i < 65; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄";
+
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+  snow.style.opacity = Math.random() * 0.8 + 0.2;
+  snow.style.animationDuration = (Math.random() * 8 + 5) + "s";
+  snow.style.animationDelay = Math.random() * 8 + "s";
+
+  document.body.appendChild(snow);
+}
+
+// Sovg'ani ochish
+const gift = document.getElementById("gift");
+const ribbon = document.getElementById("ribbon");
+const card = document.getElementById("card");
+const instruction = document.getElementById("instruction");
+
+let startY = 0;
+let moved = 0;
+let dragging = false;
+let opened = false;
+
+function release() {
+  if (opened) return;
+
+  opened = true;
+
+  gift.classList.add("open");
+
+  instruction.style.display = "none";
+
+  setTimeout(() => {
+    card.style.display = "block";
+    card.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 700);
+}
+
+ribbon.addEventListener("pointerdown", (e) => {
+  if (opened) return;
+
+  dragging = true;
+  startY = e.clientY;
+  moved = 0;
+
+  ribbon.setPointerCapture(e.pointerId);
+});
+
+ribbon.addEventListener("pointermove", (e) => {
+  if (!dragging || opened) return;
+
+  moved = e.clientY - startY;
+
+  if (moved > 0) {
+    ribbon.style.transform =
+      `translateY(${Math.min(moved, 80)}px)`;
+  }
+});
+
+function endDrag() {
+  if (!dragging) return;
+
+  dragging = false;
+  ribbon.style.transform = "";
+
+  if (moved > 18) {
+    release();
+  }
+}
+
+ribbon.addEventListener("pointerup", endDrag);
+ribbon.addEventListener("pointercancel", endDrag);
+ribbon.addEventListener("click", release);
+
+</script>
+
+</body>
+</html>
